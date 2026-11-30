@@ -6,6 +6,25 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 /* -------------------------------------------------------------------------- */
 const RELEASES = [
   {
+    id: 'release-v1-2-1',
+    version: 'v1.2.1',
+    date: 'Patch Release',
+    title: 'v1.2.1 Universal JS Runtime & Single-File Browser Bundle',
+    summary:
+      'Removed node:crypto and Buffer coupling for native edge runtime support, and added dist/barstile.min.js for zero-bundler HTML drop-ins.',
+    highlights: [
+      {
+        title: 'Universal JS Runtime Crypto',
+        desc: 'Replaced node:crypto and Buffer in src/core/crypto.js with pure-JS HMAC-SHA256 and globalThis.crypto.getRandomValues() for Cloudflare Workers, Vercel Edge, Deno, Bun, and Node >=18.'
+      },
+      {
+        title: 'Single-File Browser Bundle (dist/barstile.min.js)',
+        desc: 'Added npm run build:browser to bundle barstile/client and <barstile-widget> into a single self-hosted script.'
+      }
+    ],
+    tags: ['Edge', 'Web Crypto', 'Browser Bundle']
+  },
+  {
     id: 'release-v1-2-0',
     version: 'v1.2.0',
     date: 'Minor Release',

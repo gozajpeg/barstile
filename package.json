@@ -1,6 +1,6 @@
 {
   "name": "barstile",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Self-hosted, non-interactive bot protection",
   "main": "./src/index.js",
   "types": "./types/index.d.ts",
@@ -37,6 +37,7 @@
   },
   "files": [
     "src",
+    "dist",
     "types",
     "README.md",
     "LICENSE",
@@ -45,6 +46,7 @@
   "scripts": {
     "test": "node scripts/test.js",
     "test:watch": "node --test --watch test/*.test.js",
+    "build:browser": "node website/node_modules/esbuild/bin/esbuild src/client/index.js --bundle --minify --format=iife --global-name=Barstile --outfile=dist/barstile.min.js",
     "dev": "npm --prefix website run dev",
     "build:website": "npm --prefix website run build"
   },

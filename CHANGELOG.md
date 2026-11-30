@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.2.1] - 2026-11-30
+
+### Changed
+* Replaced `node:crypto` and `Buffer` in `src/core/crypto.js` with pure-JS `HMAC-SHA256` and `globalThis.crypto.getRandomValues()` for native edge runtime support (Cloudflare Workers, Vercel Edge, Deno, Bun, and Node >=18).
+
+### Added
+* Single-file self-hosted browser bundle (`dist/barstile.min.js`) via `npm run build:browser`.
+* Added `website/public/llms.txt` for AI/GEO documentation indexing.
+
 ## [1.2.0] - 2026-11-25
 
 ### Added

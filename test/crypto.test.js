@@ -81,3 +81,17 @@ describe('Crypto Primitives', () => {
     assert.notEqual(secret1, secret2);
   });
 });
+
+describe('HMAC-SHA256 RFC 4231 & Cross-Runtime Parity', () => {
+  test('hmacSign matches RFC 4231 Test Case 2 (Jefe)', () => {
+    const sig = hmacSign('what do ya want for nothing?', 'Jefe');
+    assert.equal(sig, '5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843');
+  });
+
+  test('hmacSign handles keys longer than 64-byte block size and UTF-8', () => {
+    const longKey = 'k'.repeat(131);
+    const sig = hmacSign('Test Using Larger Than Block-Size Key - Hash Key First 🚀', longKey);
+    assert.equal(sig.length, 64);
+    assert.equal(hmacVerify('Test Using Larger Than Block-Size Key - Hash Key First 🚀', longKey, sig), true);
+  });
+});

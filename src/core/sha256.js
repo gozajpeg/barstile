@@ -60,7 +60,7 @@ function encodeUtf8(str) {
  * @returns {string}
  */
 export function sha256Sync(str) {
-  const rawBytes = encodeUtf8(str);
+  const rawBytes = str instanceof Uint8Array ? str : encodeUtf8(str);
   const strLen = rawBytes.length;
   const bitLen = strLen * 8;
   const paddedLen = ((strLen + 9 + 63) >> 6) << 6;

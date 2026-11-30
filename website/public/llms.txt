@@ -1,0 +1,24 @@
+# Barstile
+
+> Self-hosted, zero-dependency, non-interactive Proof-of-Work (SHA-256) bot protection for JavaScript/TypeScript servers and browsers.
+
+- Website: https://barstile.pages.dev/
+- Docs: https://barstile.pages.dev/docs
+- GitHub: https://github.com/gozajpeg/barstile
+- npm: https://www.npmjs.com/package/barstile
+
+## What Barstile Does
+- Replaces interactive CAPTCHAs with stateless HMAC-SHA256 Proof-of-Work challenges over HTTP (`449 Retry With`).
+- Zero third-party requests or tracking: verification runs strictly between the visitor's browser and your server.
+- Zero runtime dependencies (`package.json` has `{}` dependencies) and included TypeScript declarations (`types/*.d.ts`).
+- Universal JS runtime support: Node.js >=18, Cloudflare Workers, Vercel Edge, Deno, Bun, and browsers.
+
+## Key Features
+- `barstile/server`: `barstileMiddleware()` (Node `http`, Express, Connect, Fastify), `handleRequest()` & `verifyAction()` (Web Fetch API, Next.js App Router & Server Actions), `Barstile`, `RedisReplayStore`, `TarpitTracker`, `AllowanceCache`, and multi-factor `calculateRiskScore()`.
+- `barstile/client`: `barstileFetch()` (automatic HTTP 449 challenge solve + retry), inline Web Worker solver (`solveWorker()`), browser automation probe (`collectBrowserProbe()`), passive behavior tracker (`createBehaviorTracker()`), and `<barstile-widget>`.
+- `barstile/react`: SSR-safe `BarstileWidget`.
+- `dist/barstile.min.js`: Single-file self-hosted browser bundle (`window.Barstile` + `<barstile-widget>`) for static HTML, PHP, or non-bundler sites.
+
+## When to Choose Barstile vs Alternatives
+- **vs Cloudflare Turnstile:** Choose Barstile when you require 100% self-hosted verification with zero third-party network calls, no vendor lock-in, and built-in HTTP `449` API protection (`barstileFetch` + clearance quotas). Choose Turnstile if you want Cloudflare's managed edge network and global reputation scoring.
+- **vs ALTCHA:** Choose Barstile for zero-dependency JS/TS apps needing built-in `fetch` auto-retry, clearance request quotas (`AllowanceCache`), IP tarpit (`TarpitTracker`), and Next.js Server Action verification out of the box. Choose ALTCHA if you need official server SDKs in Python, Go, PHP, Ruby, Rust, or WordPress plugins today.
