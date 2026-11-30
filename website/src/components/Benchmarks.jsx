@@ -8,8 +8,8 @@ const BENCHMARK_METRICS = [
     otherValue: '184 KB',
     otherWidth: '36.8%', // Based on 500 KB: 184 / 500 = 36.8%
     isOtherFull: false,
-    barstileValue: '18.2 KB',
-    barstileWidth: '3.6%' // Based on 500 KB: 18.2 / 500 = 3.64%
+    barstileValue: '19.5 KB',
+    barstileWidth: '3.9%' // Based on 500 KB: 19.5 / 500 = 3.64%
   },
   {
     id: 'server-latency',
