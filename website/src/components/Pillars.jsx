@@ -96,7 +96,7 @@ export function Pillars() {
               </div>
 
               {/* Left: 1-Line Headline + Stacked Subtext aligned with last icons at bottom */}
-              <div className="absolute bottom-3 sm:bottom-7 lg:bottom-7 left-6 sm:left-7 lg:left-7 z-10 pointer-events-none">
+              <div className="absolute bottom-6 sm:bottom-7 lg:bottom-7 left-6 sm:left-7 lg:left-7 z-10 pointer-events-none">
                 <h3 className="text-[18px] sm:text-[24px] font-semibold tracking-tight text-white leading-snug whitespace-nowrap">
                   15 JS & TS frameworks.
                 </h3>
@@ -154,10 +154,10 @@ export function Pillars() {
 
               <div className="absolute bottom-6 sm:bottom-7 lg:bottom-7 left-6 sm:left-7 lg:left-7 z-10 pointer-events-none">
                 <h3 className="text-[18px] sm:text-[24px] font-semibold tracking-tight text-white leading-snug whitespace-nowrap">
-                  Zero cookies. No analytics.
+                  Zero tracking cookies. No analytics.
                 </h3>
                 <p className="text-[18px] sm:text-[24px] text-zinc-500 font-normal tracking-tight leading-snug mt-1 sm:mt-0.5 whitespace-nowrap">
-                  Not even the crumbs. Just pure work.
+                  Just pure work.
                 </p>
               </div>
             </div>
