@@ -2,6 +2,14 @@ import { sha256Sync } from './sha256.js';
 
 const textEncoder = new TextEncoder();
 
+// Node 18 lacks globalThis.crypto by default; dynamically load node:crypto only when missing
+// so edge bundlers (Workers/Deno/Bun/browsers) never pull in node:crypto.
+let webCrypto = globalThis.crypto;
+if (!webCrypto?.getRandomValues) {
+  const nodeCrypto = await import(/* @vite-ignore */ 'node:' + 'crypto');
+  webCrypto = nodeCrypto.webcrypto;
+}
+
 function hexToBytes(hex) {
   const out = new Uint8Array(hex.length >> 1);
   for (let i = 0; i < out.length; i++) {
@@ -12,7 +20,7 @@ function hexToBytes(hex) {
 
 function randomHex(byteLength) {
   const bytes = new Uint8Array(byteLength);
-  globalThis.crypto.getRandomValues(bytes);
+  webCrypto.getRandomValues(bytes);
   let hex = '';
   for (let i = 0; i < bytes.length; i++) {
     hex += bytes[i].toString(16).padStart(2, '0');
