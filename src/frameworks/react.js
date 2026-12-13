@@ -32,6 +32,10 @@ export function BarstileWidget({
 
   const containerRef = React.useRef(null);
   const widgetRef = React.useRef(null);
+  const onSuccessRef = React.useRef(onSuccess);
+  const onErrorRef = React.useRef(onError);
+  onSuccessRef.current = onSuccess;
+  onErrorRef.current = onError;
 
   React.useEffect(() => {
     if (typeof window === 'undefined' || !containerRef.current) return;
@@ -40,8 +44,8 @@ export function BarstileWidget({
       mode,
       challengeUrl,
       verifyUrl,
-      onSuccess,
-      onError
+      onSuccess: (token) => onSuccessRef.current?.(token),
+      onError: (err) => onErrorRef.current?.(err)
     });
     widgetRef.current = widget;
 

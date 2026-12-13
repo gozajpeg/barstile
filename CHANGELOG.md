@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.2.2] - 2026-12-13
+
+### Fixed
+* Wrapped `decodeURIComponent` in `try/catch` in `extractCookie` (`src/server/middleware.js`) and `parseCookies` (`src/server/fetch.js`) so malformed `Cookie` headers do not throw `URIError`.
+* Tightened `parseSolution` in `src/core/verifier.js` to require a non-empty nonce and `Number.isSafeInteger(nonce) && nonce >= 0`.
+* Stored `onSuccess` and `onError` in refs inside `BarstileWidget` (`src/frameworks/react.js`) so updated callbacks do not go stale across re-renders.
+
 ## [1.2.1] - 2026-11-30
 
 ### Changed

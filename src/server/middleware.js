@@ -72,7 +72,12 @@ function extractCookie(req, name) {
   if (!cookieHeader || typeof cookieHeader !== 'string') return null;
   const escaped = name.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
   const match = new RegExp('(?:^|;\\s*)' + escaped + '=([^;]+)').exec(cookieHeader);
-  return match ? decodeURIComponent(match[1]) : null;
+  if (!match) return null;
+  try {
+    return decodeURIComponent(match[1]);
+  } catch {
+    return match[1];
+  }
 }
 
 /**

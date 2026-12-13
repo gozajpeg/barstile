@@ -17,14 +17,15 @@ export function parseSolution(solution) {
     const colonIdx = solution.lastIndexOf(':');
     if (colonIdx === -1) return null;
     const token = solution.slice(0, colonIdx);
-    const nonce = Number(solution.slice(colonIdx + 1));
-    return !token || Number.isNaN(nonce) || nonce < 0 ? null : { token, nonce };
+    const suffix = solution.slice(colonIdx + 1);
+    const nonce = suffix ? Number(suffix) : NaN;
+    return !token || !Number.isSafeInteger(nonce) || nonce < 0 ? null : { token, nonce };
   }
 
   if (typeof solution === 'object') {
     const token = solution.challenge || solution.token;
-    const nonce = Number(solution.nonce);
-    return typeof token !== 'string' || Number.isNaN(nonce) || nonce < 0 ? null : { token, nonce };
+    const nonce = solution.nonce === '' || solution.nonce === null ? NaN : Number(solution.nonce);
+    return typeof token !== 'string' || !Number.isSafeInteger(nonce) || nonce < 0 ? null : { token, nonce };
   }
 
   return null;

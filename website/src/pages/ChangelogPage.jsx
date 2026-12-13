@@ -6,6 +6,29 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 /* -------------------------------------------------------------------------- */
 const RELEASES = [
   {
+    id: 'release-v1-2-2',
+    version: 'v1.2.2',
+    date: 'Patch Release',
+    title: 'v1.2.2 Stability & Input Parsing Fixes',
+    summary:
+      'Hardened cookie parsing against malformed percent-encoding, tightened nonce validation, and kept React widget callbacks fresh across re-renders.',
+    highlights: [
+      {
+        title: 'Safe Cookie Decoding',
+        desc: 'Wrapped decodeURIComponent in try/catch in extractCookie and parseCookies so malformed Cookie headers cannot trigger a 500 URIError.'
+      },
+      {
+        title: 'Strict Nonce Validation',
+        desc: 'Updated parseSolution to require a non-empty, non-negative safe integer nonce.'
+      },
+      {
+        title: 'Fresh React Callbacks',
+        desc: 'Backed onSuccess and onError with refs in BarstileWidget so updated handlers are always invoked.'
+      }
+    ],
+    tags: ['Stability', 'Security', 'React']
+  },
+  {
     id: 'release-v1-2-1',
     version: 'v1.2.1',
     date: 'Patch Release',
